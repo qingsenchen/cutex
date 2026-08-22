@@ -36,7 +36,8 @@
 #include <cutlass/numeric_size.h>   // cutlass::sizeof_bits
 #include <cutlass/integer_subbyte.h>
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cutlass/numeric_types.h>  // cutlass::float_e4m3_t, cutlass::float_e5m2_t, etc
@@ -81,7 +82,8 @@ using cutlass::uint4b_t;
 using cutlass::int6b_t;
 using cutlass::uint6b_t;
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 //

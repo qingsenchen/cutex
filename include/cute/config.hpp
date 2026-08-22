@@ -34,6 +34,10 @@
 #  define CUTE_HOST_DEVICE __forceinline__ __host__ __device__
 #  define CUTE_DEVICE      __forceinline__          __device__
 #  define CUTE_HOST        __forceinline__ __host__
+#elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#  define CUTE_HOST_DEVICE __forceinline__ __host__ __device__
+#  define CUTE_DEVICE      __forceinline__          __device__
+#  define CUTE_HOST        __forceinline__ __host__
 #elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #  define CUTE_HOST_DEVICE __forceinline__ __host__ __device__
 #  define CUTE_DEVICE      __forceinline__          __device__
@@ -58,6 +62,9 @@
 #  if defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
 #    define CUTE_UNROLL    #pragma unroll
 #    define CUTE_NO_UNROLL #pragma unroll 1
+#  elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#    define CUTE_UNROLL    #pragma unroll
+#    define CUTE_NO_UNROLL #pragma unroll 1
 #  elif defined(__MACA_ARCH__)
 #    define CUTE_UNROLL    #pragma unroll
 #    define CUTE_NO_UNROLL #pragma unroll 1
@@ -80,6 +87,8 @@
 #endif // CUTE_UNROLL
 
 #if defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
+#  define CUTE_INLINE_CONSTANT                 static const __device__
+#elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
 #  define CUTE_INLINE_CONSTANT                 static const __device__
 #elif defined(__MACA_ARCH__)
 #  define CUTE_INLINE_CONSTANT                 static const __device__

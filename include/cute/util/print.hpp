@@ -277,7 +277,8 @@ pretty_print(double v) {
 template <class T>
 CUTE_HOST_DEVICE void
 pretty_print(T t) {
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
   constexpr auto has_print_exmy_base = cute::is_valid([](auto t) -> decltype(pretty_print_float_exmy_base(t)) {}, t);  
@@ -286,7 +287,8 @@ pretty_print(T t) {
   } else {                               
 #endif
   printf("  "); print(t);
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
   }                                      

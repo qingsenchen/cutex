@@ -51,7 +51,8 @@
 
 #include <cute/algorithm/copy.hpp>
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cute/algorithm/prefetch.hpp>
@@ -61,7 +62,8 @@
 
 #include <cute/algorithm/gemm.hpp>
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cute/algorithm/cooperative_copy.hpp>
@@ -74,7 +76,8 @@
 
 #include <cute/util/print_tensor.hpp>
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cute/util/print_latex.hpp>

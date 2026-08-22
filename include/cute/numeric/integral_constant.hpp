@@ -84,7 +84,8 @@ template <class T>
 constexpr bool is_integral_v = is_integral<T>::value;
 
 // Register FastDivmod as integral type
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 template<>

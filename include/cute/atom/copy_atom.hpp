@@ -655,7 +655,8 @@ print(ThrCopy<TiledCopy, ThrIdx> const& thr_copy)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cute/atom/copy_traits_sm50.hpp>

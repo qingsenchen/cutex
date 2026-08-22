@@ -691,7 +691,8 @@ print(ThrMMA<TiledMMA, ThrVMNK> const& thr_mma)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cute/atom/mma_traits_sm61.hpp>

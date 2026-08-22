@@ -54,9 +54,7 @@
 #    endif
 #  endif
 #elif !defined(__CUDACC_RTC__)
-#  if defined(CUTE_ENABLE_CUDA)
-#    include <cuda_runtime_api.h>
-#  elif defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
+#  if defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
 #    include <cuda_runtime_api.h>
 #  endif
 #endif
@@ -73,6 +71,12 @@ namespace cute
  */
 #if !defined(CUTE_LOG)
 #  if defined(__CUDA_ARCH__)
+#    define CUTE_LOG(format, ...)                                \
+        printf("[block (%d,%d,%d), thread (%d,%d,%d)]: " format, \
+               blockIdx.x,  blockIdx.y,  blockIdx.z,             \
+               threadIdx.x, threadIdx.y, threadIdx.z,            \
+               __VA_ARGS__);
+#  elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
 #    define CUTE_LOG(format, ...)                                \
         printf("[block (%d,%d,%d), thread (%d,%d,%d)]: " format, \
                blockIdx.x,  blockIdx.y,  blockIdx.z,             \
@@ -104,7 +108,7 @@ namespace cute
  * \brief Perror macro with exit
  */
 #if !defined(CUTE_ERROR_EXIT)
-#  if defined(CUTE_ENABLE_CUDA) || defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
+#  if defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
 #  define CUTE_ERROR_EXIT(e)                                         \
       do {                                                           \
         cudaError_t code = (e);                                      \
@@ -146,7 +150,7 @@ namespace cute
 #endif
 
 #if !defined(CUTE_CHECK_LAST)
-#  if defined(CUTE_ENABLE_CUDA) || defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
+#  if defined(__CUDACC__) || defined(__CUDA_ARCH__) || defined(_NVHPC_CUDA)
 #    define CUTE_CHECK_LAST() CUTE_ERROR_EXIT(cudaPeekAtLastError()); CUTE_ERROR_EXIT(cudaDeviceSynchronize())
 #  elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #    define CUTE_CHECK_LAST() CUTE_ERROR_EXIT(mcPeekAtLastError()); CUTE_ERROR_EXIT(mcDeviceSynchronize())
@@ -188,6 +192,8 @@ block([[maybe_unused]] int bid)
 {
 #if defined(__CUDA_ARCH__)
   return blockIdx.x + blockIdx.y*gridDim.x + blockIdx.z*gridDim.x*gridDim.y == static_cast<unsigned int>(bid);
+#elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+  return blockIdx.x + blockIdx.y*gridDim.x + blockIdx.z*gridDim.x*gridDim.y == static_cast<unsigned int>(bid);
 #elif defined(__MACA_ARCH__)
   return blockIdx.x + blockIdx.y*gridDim.x + blockIdx.z*gridDim.x*gridDim.y == static_cast<unsigned int>(bid);
 #else
@@ -200,6 +206,8 @@ bool
 thread([[maybe_unused]] int tid, [[maybe_unused]] int bid)
 {
 #if defined(__CUDA_ARCH__)
+  return (threadIdx.x + threadIdx.y*blockDim.x + threadIdx.z*blockDim.x*blockDim.y == static_cast<unsigned int>(tid)) && block(bid);
+#elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
   return (threadIdx.x + threadIdx.y*blockDim.x + threadIdx.z*blockDim.x*blockDim.y == static_cast<unsigned int>(tid)) && block(bid);
 #elif defined(__MACA_ARCH__)
   return (threadIdx.x + threadIdx.y*blockDim.x + threadIdx.z*blockDim.x*blockDim.y == static_cast<unsigned int>(tid)) && block(bid);

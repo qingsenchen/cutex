@@ -33,7 +33,8 @@
 #include <cute/config.hpp>            // CUTE_HOST_DEVICE
 #include <cute/util/type_traits.hpp>  // __CUTE_REQUIRES
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cutlass/fast_math.h>
@@ -345,7 +346,8 @@ divmod(CInt0 const& a, CInt1 const& b) {
 }
 
 // Specialized function with fastDivmod input
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 template <class CInt>

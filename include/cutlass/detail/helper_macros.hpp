@@ -52,6 +52,9 @@
 #elif defined(__clang__) && defined(__CUDA__)
 #define CUTLASS_HOST_DEVICE __forceinline__ __device__ __host__
 #define CUTLASS_DEVICE __forceinline__ __device__
+#elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#define CUTLASS_HOST_DEVICE __forceinline__ __device__ __host__
+#define CUTLASS_DEVICE __forceinline__ __device__
 #elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #define CUTLASS_HOST_DEVICE __forceinline__ __device__ __host__
 #define CUTLASS_DEVICE __forceinline__ __device__
@@ -149,6 +152,8 @@ CUTLASS_HOST_DEVICE void __CUTLASS_UNUSED(T const &)
 // }
 
 #if defined(__CUDA_ARCH__)
+#  define CUTLASS_CMATH_NAMESPACE
+#elif defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
 #  define CUTLASS_CMATH_NAMESPACE
 #elif defined(__MACA_ARCH__)
 #  define CUTLASS_CMATH_NAMESPACE

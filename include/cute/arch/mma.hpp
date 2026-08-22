@@ -33,7 +33,8 @@
 #include <cute/config.hpp>           // CUTE_HOST_DEVICE
 #include <cute/numeric/real.hpp>     // cute::fma
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #else
 #include <cute/numeric/complex.hpp>  // cute::fma

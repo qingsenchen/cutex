@@ -37,7 +37,9 @@
 
 #include "cutlass/detail/helper_macros.hpp"
 
-#if defined(__MACACC__) || defined(__MACA_ARCH__)
+#if defined(__TOPS_DEVICE_COMPILE__) || defined(__GCU_ARCH__)
+#define CUDA_STD_HEADER(header) <header>
+#elif defined(__MACACC__) || defined(__MACA_ARCH__)
 #define CUDA_STD_HEADER(header) <header>
 #elif defined(__HIPCC__) || defined(__HIP_DEVICE_COMPILE__) || defined(__HIP_PLATFORM_AMD__)
 #define CUDA_STD_HEADER(header) <header>
